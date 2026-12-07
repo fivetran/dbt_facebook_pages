@@ -1,5 +1,5 @@
 name: 'facebook_pages'
-version: '1.4.0'
+version: '1.5.0'
 config-version: 2
 require-dbt-version: [">=1.10.0", "<3.0.0"]
 vars:
@@ -21,4 +21,4 @@ models:
       +schema: stg_facebook_pages
       +materialized: table
       tmp:
-        +materialized: view
+        +materialized: "{{ 'table' if target.type == 'lakecompute' else 'view' }}"
